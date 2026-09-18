@@ -163,16 +163,16 @@ Ecommerce-Sales-Analysis/
 │   └── ecommerce_analysis.ipynb
 │
 ├── visualizations/
-│   ├── sales_distribution.png
-│   ├── profit_distribution.png
-│   ├── monthly_revenue.png
-│   ├── monthly_profit.png
-│   ├── revenue_across_products.png
-│   ├── profit_across_products.png
-│   ├── region_wise_sales.png
-│   ├── region_wise_profit.png
-│   ├── payment_methods.png
-│   ├── discount_vs_profit.png
-│   └── quantity_vs_revenue.png
+│   ├── Discount Percentage vs Profit.png
+│   ├── Distribution of Profit.png
+│   ├── Distribution of sales.png
+│   ├── Monthly Profit Trend.png
+│   ├── Monthly Revenue Trend.png
+│   ├── Orders across Payment Methods.png
+│   ├── Profit across Products.png
+│   ├── Quality vs Revenue.png
+│   ├── Region wise Profit.png
+│   ├── Regon wise Sales.png
+│   └── Revenue across Products Category.png
 │
 └── README.md
