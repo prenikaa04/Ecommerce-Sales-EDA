@@ -21,7 +21,6 @@ The objective is to identify meaningful patterns and provide business recommenda
 - Jupyter Notebook
 - SQLAlchemy
 - Psycopg2
-- GitHub
 
 ---
 
@@ -175,4 +174,7 @@ Ecommerce-Sales-Analysis/
 │   ├── Regon wise Sales.png
 │   └── Revenue across Products Category.png
 │
+├── final report/
+│   ├── E-Commerce Sales Analysis — Final Business Report.pdf
+|
 └── README.md
