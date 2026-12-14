@@ -1,180 +1,137 @@
-# E-Commerce Sales Analysis
+# 🛒 E-Commerce Sales Analysis Using Python, PostgreSQL & Power BI
 
 ## 📌 Project Overview
 
-This project focuses on analyzing an e-commerce dataset to understand sales performance, profitability, customer behavior, product performance, regional performance, payment methods, and the impact of discounts on profit.
+This project analyzes e-commerce transactions from January 2024 through July 2026 to evaluate sales performance, profitability, category and regional contributions, payment preferences, discount impacts, and returns.
 
-The project follows an end-to-end data analytics workflow, starting with raw and unclean data, followed by data cleaning and validation in PostgreSQL, connecting the database with Jupyter Notebook, combining the tables into a single dataset, and finally performing Exploratory Data Analysis (EDA) using Python.
+The workflow combines PostgreSQL for relational querying and business analysis with Python (Pandas, NumPy, Matplotlib, and Seaborn) for data preparation, feature creation, and exploratory visual analysis. Across delivered order lines, the analysis reports **153,311,900.00** in revenue, **52,519,937.55** in profit, and an aggregate profit margin of **34.26%**.
 
-The objective is to identify meaningful patterns and provide business recommendations based on the analysis.
+## 🎯 Business Problem
 
----
+Revenue figures alone do not show where margin is won or lost across categories, regions, pricing tiers, payment methods, and return flows.
 
-## 🛠️ Tools & Technologies
+This project addresses how an e-commerce business can use sales data to improve profitability, manage products effectively, and make stronger sales and operational decisions across seven core areas:
 
-- PostgreSQL
-- SQL
-- Python
-- Pandas
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-- SQLAlchemy
-- Psycopg2
+1. Measuring revenue, profit, and aggregate profit margin for delivered orders.
+2. Identifying the strongest performing product categories and regions.
+3. Understanding monthly revenue and profit trends across January 2024 to July 2026.
+4. Identifying frequently used payment methods among delivered orders.
+5. Examining how discounts, order quantities, revenue, and profit relate.
+6. Summarizing return records and operational impacts.
+7. Turning analytical findings into practical business actions.
 
----
+## 🛠️ Tools & Stack
 
-## 📂 Dataset
+* **PostgreSQL:** Relational queries, joins, aggregations, data quality checks, and business analysis
+* **Python:** Data loading, datetime conversion, table merging, and feature creation
+* **Pandas & NumPy:** Data manipulation, aggregation, and preparation
+* **Matplotlib & Seaborn:** Exploratory data visualization and trend charts
+* **Jupyter Notebook:** Interactive execution and workflow documentation
 
-The project contains five main tables:
+## 🗂️ Dataset & Data Preparation
 
-- **Customers** – Contains customer information such as customer ID, name, gender, age, city, region, and signup date.
-- **Orders** – Contains order-level information such as order ID, customer ID, order date, payment method, and order status.
-- **Order Details** – Contains transaction-level information such as product, quantity, unit price, sales amount, discount, and profit.
-- **Products** – Contains product-related information and product categories.
-- **Returns** – Contains information related to returned orders.
+The project works with five relational tables combined into a transaction level analytical dataset of **12,558 rows and 27 columns** (including added date attributes and profit margin):
 
----
+| Table | Records |
+|---|---:|
+| Customers | 1,000 |
+| Orders | 5,000 |
+| Products | 82 |
+| Order Details | 12,558 |
+| Returns | 257 |
+
+Data preparation verified record counts, table relationships, missing values, and duplicates, converted date fields to datetime format, and merged the relational tables with zero missing values found in loaded tables and no full row duplicates in the merged dataset.
 
 ## 🔄 Project Workflow
 
-### 1. Data Loading
+### 1. Data Preparation & Exploratory Analysis — Python
 
-The raw and unclean data was first loaded into PostgreSQL and organized into separate tables.
+Used Jupyter notebooks (`Ecommerce_EDA.ipynb` and `Ecommerce_Analysis.ipynb`) with Python, Pandas, NumPy, Matplotlib, and Seaborn to validate schema and dates, merge relational tables, engineer analytical columns, and generate visual charts across monthly trends, category and regional performance, payment methods, product profit, quality vs. revenue, and discount vs. profit.
 
-The tables were structured using appropriate relationships between customers, orders, products, order details, and returns.
+### 2. Relational & Business Analysis — PostgreSQL
 
-### 2. Data Cleaning
+Executed SQL scripts (`Ecommerce_db.sql`) to query delivered order revenue and profit, category and regional breakdowns, monthly trajectories, and delivered order counts by payment method.
 
-The data was examined and cleaned using PostgreSQL.
+### 3. Visual Reporting & Final Summary
 
-The cleaning process included:
+Compiled chart exports in `visualizations/` alongside the executive deliverable (`E-Commerce Sales Analysis — Final Business Report.pdf`) to support pricing, inventory, regional fulfillment, and return actions.
 
-- Checking for missing or NULL values
-- Identifying duplicate records
-- Checking data types
-- Identifying inconsistent values
-- Validating dates and numerical fields
-- Checking primary and foreign key relationships
-- Ensuring the data was suitable for analysis
+## 💡 Key Findings & Actionable Recommendations
 
-### 3. Data Validation
+### 1. Overall Sales & Profitability
 
-After cleaning the data in PostgreSQL, the tables were checked to ensure that the information was consistent and ready for analysis.
+* **Finding:** Delivered order lines generated **153,311,900.00** in revenue and **52,519,937.55** in profit, yielding a **34.26%** aggregate profit margin.
+* **Action:** Set delivered revenue (**153.31M**), profit (**52.52M**), and margin (**34.26%**) as monthly baseline targets across sales and operations reviews.
 
-### 4. Connecting PostgreSQL with Jupyter Notebook
+### 2. Product Category Performance
 
-The PostgreSQL database was connected to Jupyter Notebook using Python.
+* **Finding:** Category results across delivered revenue and profit show distinct scale vs. margin trade offs:
 
-The cleaned tables were imported into Pandas DataFrames for further analysis and validation.
+| Category | Revenue | Revenue Share | Profit | Profit Margin |
+|---|---:|---:|---:|---:|
+| Home | 41,719,144.50 | 27.2% | 13,917,309.50 | 33.36% |
+| Electronics | 39,483,785.90 | 25.8% | 13,739,059.90 | 34.80% |
+| Fashion | 30,509,991.50 | 19.9% | 10,623,201.50 | 34.82% |
+| Beauty | 24,937,008.05 | 16.3% | 7,873,945.05 | 31.58% |
+| Books | 16,662,009.60 | 10.9% | 6,366,421.60 | 38.21% |
 
-### 5. Creating a Combined Dataset
+* **Action:** Protect stock availability and prime placement for **Home** (**41.72M** revenue, **13.92M** profit) and **Electronics** (**39.48M** revenue, **13.74M** profit), restrict deep discounting on **Books** to preserve its **38.21%** margin, and tighten discount guardrails on **Beauty** (**31.58%** margin).
 
-The individual tables were joined using their relevant keys to create a single dataset.
+### 3. Regional Performance
 
-This combined dataset allowed customer, order, product, transaction, and return information to be analyzed together.
+* **Finding:** Regional revenue and profit are led by the South and trail in the East:
 
-### 6. Exploratory Data Analysis
+| Region | Revenue | Share of Total Revenue |
+|---|---:|---:|
+| South | 48,017,312.80 | 31.3% |
+| West | 45,495,911.75 | 29.7% |
+| North | 43,227,025.55 | 28.2% |
+| East | 16,571,689.45 | 10.8% |
 
-EDA was performed using Pandas, Matplotlib, and Seaborn.
+* **Action:** Maintain high fulfillment reliability and stock depth in **South** (**31.3%**), **West** (**29.7%**), and **North** (**28.2%**), while launching targeted regional campaigns and curated assortment pushes in **East** (**10.8%**).
 
-The analysis focused on:
+### 4. Monthly Revenue & Profit Trends (Jan 2024 – Jul 2026)
 
-- Sales distribution
-- Profit distribution
-- Monthly revenue
-- Monthly profit
-- Revenue by product category
-- Profit by product category
-- Region-wise sales
-- Region-wise profit
-- Payment method usage
-- Discount percentage vs. profit
-- Quantity vs. revenue
-- Return rate
+* **Finding:** Monthly revenue and profit fluctuate across the window, with softer performance around **February 2025** and **February 2026** and stronger peaks around **July 2024** and **July 2026**.
+* **Action:** Scale inventory buffers and promotional campaigns ahead of peak months like **July**, while tightening stock exposure and running targeted demand offers during softer months such as **February**.
 
----
+### 5. Payment Method Preferences
 
-## 📊 Key Findings
+* **Finding:** Across **4,386** delivered orders by payment method, **UPI** leads with **1,505** orders, followed by **Credit Card** (**1,122**), **Debit Card** (**685**), **Cash on Delivery (COD)** (**621**), and **Net Banking** (**453**).
+* **Action:** Prioritize fast, friction free checkout flows for **UPI** (**1,505** orders) and **Credit Card** (**1,122** orders) while keeping **Debit Card**, **COD**, and **Net Banking** prominent at checkout.
 
-### Sales and Profit Distribution
+### 6. Discounts, Order Quantity & Returns
 
-Most transactions fall within the lower-to-medium sales and profit ranges. Both sales and profit distributions are right-skewed, with fewer transactions occurring at higher values.
-
-### Monthly Performance
-
-Monthly revenue and profit fluctuate throughout the analyzed period, with noticeable peaks and declines across different months.
-
-### Product Performance
-
-The **Home** category generates the highest revenue and profit, while **Books** contributes the lowest among the analyzed product categories.
-
-### Regional Performance
-
-The **South** region contributes the highest share of total sales and profit, while the **East** region contributes the lowest share.
-
-### Payment Methods
-
-**UPI** is the most commonly used payment method among delivered orders, followed by Credit Card and Debit Card.
-
-### Discount and Profit
-
-The analysis indicates that higher discount percentages are generally associated with lower profit. Higher discount levels also include some transactions with negative profit.
-
-### Quantity and Revenue
-
-Transactions involving higher quantities generally generate higher revenue, indicating a positive relationship between quantity purchased and revenue.
-
----
-
-## 💡 Business Recommendations
-
-Based on the analysis, the following recommendations can help improve business performance:
-
-- **Focus on high-performing categories:** Continue investing in categories such as Home and Electronics that generate higher revenue and profit.
-- **Improve low-performing categories:** Analyze customer preferences and product demand in categories such as Books to identify opportunities for improvement.
-- **Develop regional strategies:** Maintain strong performance in the South region while creating targeted strategies for regions with lower sales and profit contributions.
-- **Use discounts carefully:** Avoid excessive discounting and use targeted promotions to increase sales without significantly reducing profit margins.
-- **Encourage larger purchases:** Use product bundles, cross-selling, and quantity-based offers to encourage customers to purchase more.
-- **Plan according to monthly trends:** Use historical revenue and profit patterns to plan inventory, promotions, and marketing activities.
-- **Support popular payment methods:** Continue providing convenient payment options such as UPI based on customer usage patterns.
-- **Monitor profitability:** Evaluate profit along with sales when making decisions about products, regions, and promotional campaigns.
-
----
+* **Finding:** Higher discount rates generally align with lower transaction level profit, with negative profit occurring on some **20%** and **25%** discounted transactions, while larger order quantities align with higher sales values and **257** return records appear in the dataset.
+* **Action:** Cap or tie **20%+** discounts to margin thresholds, promote multi unit bundles to lift order quantity without eroding profit, and tighten product descriptions, quality checks, packaging, and return workflows to curb the **257** returns.
 
 ## 📁 Project Structure
 
 ```text
-Ecommerce-Sales-Analysis/
-│
+Ecommerce-Sales-EDA/
 ├── data/
-│   ├── customers.csv
-│   ├── orders.csv
-│   ├── order_details.csv
-│   ├── products.csv
-│   └── returns.csv
-│
-├── sql/
-│   └── ecommerce_db.sql
-│
-├── notebooks/
-│   ├── ecommerce_eda.ipynb
-│   └── ecommerce_analysis.ipynb
-│
-├── visualizations/
-│   ├── Discount Percentage vs Profit.png
-│   ├── Distribution of Profit.png
-│   ├── Distribution of sales.png
-│   ├── Monthly Profit Trend.png
-│   ├── Monthly Revenue Trend.png
-│   ├── Orders across Payment Methods.png
-│   ├── Profit across Products.png
-│   ├── Quality vs Revenue.png
-│   ├── Region wise Profit.png
-│   ├── Regon wise Sales.png
-│   └── Revenue across Products Category.png
-│
+│   ├── Customers.csv
+│   ├── OrderDetails.csv
+│   ├── Orders.csv
+│   ├── Products.csv
+│   ├── Returns.csv
+│   └── ecommerce_clean_data.csv
 ├── final report/
-│   ├── E-Commerce Sales Analysis — Final Business Report.pdf
-|
-└── README.md
+│   └── E-Commerce Sales Analysis — Final Business Report.pdf
+├── notebooks/
+│   ├── Ecommerce_Analysis.ipynb
+│   └── Ecommerce_EDA.ipynb
+├── sql/
+│   └── Ecommerce_db.sql
+└── visualizations/
+    ├── Discount Percentage vs Profit.png
+    ├── Distribution of Profit.png
+    ├── Distribution of sales.png
+    ├── Monthly Profit Trend.png
+    ├── Monthly Revenue Trend.png
+    ├── Orders across Payment Methods.png
+    ├── Profit across Products.png
+    ├── Quality vs Revenue.png
+    ├── Region wise Profit.png
+    ├── Regon wise Sales.png
+    └── Revenue across Products Category.png
